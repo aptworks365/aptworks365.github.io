@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>입주자명부 작성 페이지 만들기 | Apt Works</title>
+<link rel="stylesheet" href="fonts/pretendard/pretendardvariable-dynamic-subset.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/sheet.css">
+</head>
+<body>
+<header><div class="wrap"><a href="./" aria-label="처음으로">&#8592;</a><h1>입주자명부 작성 페이지 만들기</h1></div></header>
+<main>
+  <p class="intro">입력을 마치면 입주민에게 보낼 간략 주소가 만들어집니다. 입주민이 작성한 입주자명부는 PDF로 아래 이메일에 도착합니다.</p>
+  <form id="form" novalidate>
+    <section class="card">
+      <h2>1. 관리소와 준칙</h2>
+      <div class="grid">
+        <div class="fld full" data-req="apt">
+          <label class="f req" for="apt">관리소명</label>
+          <input type="text" id="apt" maxlength="40" placeholder="예) ○○아파트 관리사무소" autocomplete="organization">
+          <p class="hint" id="aptHint">서식의 ‘○○아파트’ 자리에 들어갑니다.</p>
+          <p class="err">관리소명을 입력해 주세요.</p>
+        </div>
+        <div class="fld">
+          <label class="f req" for="region">관리규약 준칙 지역</label>
+          <select id="region"></select>
+        </div>
+        <div class="fld">
+          <label class="f req" for="version">준칙 연도</label>
+          <select id="version"></select>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. 미리보기</h2>
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" id="tabSheet" aria-controls="sheetView" aria-selected="true">출력 서식</button>
+        <button type="button" role="tab" id="tabPage" aria-controls="pageView" aria-selected="false">작성 페이지</button>
+      </div>
+      <div id="sheetView" role="tabpanel" aria-labelledby="tabSheet">
+        <p class="hint" style="margin:0 0 10px">가상의 예시 내용으로 채운 모습입니다.</p>
+        <div class="paper-list" id="papers"></div>
+      </div>
+      <div id="pageView" role="tabpanel" aria-labelledby="tabPage" hidden><iframe class="frame" id="frame" title="작성 페이지 미리보기"></iframe></div>
+    </section>
+
+    <section class="card">
+      <h2>3. 받을 곳</h2>
+      <div class="grid">
+        <div class="fld full" data-req="email">
+          <label class="f req" for="email">받을 이메일 주소</label>
+          <input type="email" id="email" inputmode="email" autocomplete="email" placeholder="예) office@example.com">
+          <p class="hint">입주민의 개인정보가 담긴 PDF가 이 주소로 갑니다. 오타가 없는지 꼭 확인해 주세요.</p>
+          <p class="err">이메일 주소를 올바르게 입력해 주세요.</p>
+        </div>
+        <div class="fld full" data-req="pdfPassword">
+          <label class="f" for="pdfPassword">PDF 열기 비밀번호 (선택)</label>
+          <input type="text" id="pdfPassword" maxlength="20" autocomplete="off" placeholder="비워 두면 비밀번호 없이 보냅니다">
+          <p class="err">영문과 숫자로 4~20자를 입력해 주세요.</p>
+        </div>
+      </div>
+    </section>
+    <button type="submit" class="primary" id="make">간략 주소 만들기</button>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+  </form>
+
+  <section class="card" id="done" style="margin-top:16px" hidden>
+    <h2>주소가 만들어졌습니다</h2>
+    <div class="link-box">
+      <input type="text" id="link" readonly aria-label="간략 주소">
+      <button type="button" id="copy">복사</button>
+    </div>
+    <p class="notice"><b id="sentTo"></b>(으)로 확인 메일을 보냈습니다. 메일이 도착했는지 확인한 뒤 입주민에게 주소를 알려 주세요. 메일이 오지 않으면 이메일 주소가 잘못되었을 수 있으니 이 주소를 쓰지 말고 새로 만드세요.</p>
+    <div class="btns"><a class="btn" id="open" target="_blank" rel="noopener">작성 페이지 열기</a></div>
+  </section>
+</main>
+<script type="module" src="js/create.js"></script>
+</body>
+</html>
