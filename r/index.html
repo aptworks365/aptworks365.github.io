@@ -42,6 +42,10 @@
           <input type="text" id="name" autocomplete="name">
           <p class="err">성명을 입력해 주세요.</p>
         </div>
+        <div class="fld" data-field="nameHanja">
+          <label class="f" for="nameHanja">한문 성명</label>
+          <input type="text" id="nameHanja" placeholder="선택 입력">
+        </div>
         <div class="fld" data-req="birth">
           <label class="f req" for="birth">생년월일</label>
           <input type="date" id="birth" max="">
@@ -52,19 +56,33 @@
           <input type="tel" id="phone1" inputmode="tel" placeholder="010-0000-0000" autocomplete="tel">
           <p class="err">전화번호를 올바르게 입력해 주세요.</p>
         </div>
-        <div class="fld">
+        <div class="fld" data-hide="phone2">
           <label class="f" for="phone2" data-label="phone2">연락처 2</label>
           <input type="tel" id="phone2" inputmode="tel" placeholder="선택 입력">
         </div>
         <div class="fld full" data-req="email" data-field="email">
-          <label class="f" for="email">전자우편</label>
+          <label class="f" for="email" data-label="email">전자우편</label>
           <input type="email" id="email" inputmode="email" autocomplete="email" placeholder="선택 입력  예) name@example.com">
           <p class="err">전자우편 주소를 올바르게 입력해 주세요.</p>
         </div>
         <div class="full">
-          <label class="f"><span data-label="car">차량번호</span> (최대 2대)</label>
-          <div class="car-row"><input type="text" id="car1" placeholder="차량번호 예) 12가3456"><input type="text" id="carType1" placeholder="차종" data-placeholder="carType"></div>
-          <div class="car-row"><input type="text" id="car2" placeholder="차량번호"><input type="text" id="carType2" placeholder="차종" data-placeholder="carType"></div>
+          <label class="f"><span data-label="car">차량번호</span> (최대 <span id="carMax">2</span>대)</label>
+          <div id="cars"></div>
+        </div>
+        <div class="fld" data-field="work">
+          <label class="f" for="workName">직장명</label>
+          <input type="text" id="workName" placeholder="선택 입력">
+        </div>
+        <div class="fld" data-field="work">
+          <label class="f" for="workPhone">직장 전화번호</label>
+          <input type="tel" id="workPhone" inputmode="tel" placeholder="선택 입력">
+        </div>
+        <div class="full" data-field="tv">
+          <label class="f">TV 수상기 보유 여부</label>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="tv" value="yes"> 있음</label>
+            <label class="choice"><input type="radio" name="tv" value="no"> 없음</label>
+          </div>
         </div>
       </div>
     </section>
@@ -87,7 +105,7 @@
       <div id="petBox">
         <div class="pet">
           <label class="pet-head"><input type="checkbox" id="petDog" aria-label="개"> 개</label>
-          <div class="pet-grid"><div data-field="petKind"><label for="petDogKind">품종</label><input type="text" id="petDogKind"></div><div><label for="petDogN" data-label="petCount">마리수</label><input type="text" id="petDogN" inputmode="numeric"></div></div>
+          <div class="pet-grid"><div data-field="petKind"><label for="petDogKind">품종</label><input type="text" id="petDogKind"></div><div><label for="petDogN" data-label="petCount">마리수</label><input type="text" id="petDogN" inputmode="numeric"></div><div class="full" data-field="petReg"><label for="petDogReg">동물등록번호 (반려견 등록 시)</label><input type="text" id="petDogReg" inputmode="numeric"></div></div>
         </div>
         <div class="pet">
           <label class="pet-head"><input type="checkbox" id="petCat" aria-label="고양이"> 고양이</label>
@@ -97,24 +115,34 @@
           <label class="pet-head"><input type="checkbox" id="petEtc" aria-label="기타"> 기타</label>
           <div class="pet-grid"><div><label for="petEtcKind">종류</label><input type="text" id="petEtcKind"></div><div><label for="petEtcN" data-label="petCount">마리수</label><input type="text" id="petEtcN" inputmode="numeric"></div></div>
         </div>
+        <label class="fam-dis" data-field="petReg" style="margin-top:10px"><input type="checkbox" id="petAgree"> 관리규약 제53조제1항제4호에 따른 동의서를 제출했습니다</label>
       </div>
     </section>
 
     <section class="card">
-      <h2>입주현황</h2>
+      <h2 data-label="status">입주현황</h2>
       <div class="fld" data-req="kind">
         <label class="f req">구분</label>
         <div class="choices">
-          <label class="choice"><input type="radio" name="kind" value="owner"> <span>소유자<small>소유자의 배우자나 직계존비속 포함</small></span></label>
-          <label class="choice"><input type="radio" name="kind" value="user"> <span>사용자<small>전세, 월세, 사택 등</small></span></label>
+          <label class="choice"><input type="radio" name="kind" value="owner"> <span><span data-label="kindOwner">소유자</span><small data-label="kindOwnerNote">소유자의 배우자나 직계존비속 포함</small></span></label>
+          <label class="choice" data-field="kindFamily"><input type="radio" name="kind" value="family"> 소유자의 배우자나 직계존비속</label>
+          <label class="choice"><input type="radio" name="kind" value="user"> <span>사용자<small data-label="kindUserNote">전세, 월세, 사택 등</small></span></label>
         </div>
         <p class="err">구분을 선택해 주세요.</p>
       </div>
       <div id="ownerBox">
+        <div data-field="userDetail" style="margin-bottom:14px">
+          <label class="f">사용 형태</label>
+          <div class="choices" id="userTypes"></div>
+          <div class="grid" style="margin-top:14px">
+            <div class="fld"><label class="f" for="leaseFrom">계약 시작일</label><input type="date" id="leaseFrom"></div>
+            <div class="fld"><label class="f" for="leaseTo">계약 종료일</label><input type="date" id="leaseTo"></div>
+          </div>
+        </div>
         <p class="hint" style="margin:0 0 10px">사용자 기재 — 주소와 전화는 소유자가 입주자명부에 정보 제공을 동의한 경우에만 적습니다.</p>
         <div class="grid">
           <div class="fld" data-req="ownerName">
-            <label class="f req" for="ownerName">소유자 성명</label>
+            <label class="f req" for="ownerName" data-label="ownerName">소유자 성명</label>
             <input type="text" id="ownerName">
             <p class="err">사용자인 경우 소유자 성명은 필수입니다.</p>
           </div>
@@ -126,7 +154,39 @@
             <label class="f" for="ownerAddr">소유자 주소</label>
             <input type="text" id="ownerAddr" placeholder="예) 경기도 성남시 분당구 ○○로 00">
           </div>
+          <div class="fld" data-field="userDetail">
+            <label class="f" for="ownerRep">대표자 (회사 소유인 경우)</label>
+            <input type="text" id="ownerRep">
+          </div>
+          <div class="fld" data-field="userDetail">
+            <label class="f" for="ownerManager">사택 관리자 성명</label>
+            <input type="text" id="ownerManager">
+          </div>
         </div>
+      </div>
+      <div class="fld" data-field="voter" style="margin-top:14px">
+        <label class="f" for="voter">의사결정권 행사자</label>
+        <input type="text" id="voter" placeholder="선택 입력  예) 투표 등에 참여할 사람의 성명">
+      </div>
+    </section>
+
+    <section class="card" data-field="evac">
+      <h2>재난 대피지원 신청여부</h2>
+      <label class="f">재난(화재, 지진 등) 시 안전 확인 · 정보전달 및 대피지원 신청 여부</label>
+      <div class="choices">
+        <label class="choice"><input type="radio" name="evac" value="yes"> 신청함</label>
+        <label class="choice"><input type="radio" name="evac" value="no"> 신청하지 않음</label>
+      </div>
+      <div class="consent-text" id="evacNotes" style="margin-top:14px"></div>
+    </section>
+
+    <section class="card" data-field="facilities">
+      <h2>설비</h2>
+      <label class="f">집에 있는 것을 모두 골라 주세요</label>
+      <div class="choices">
+        <label class="choice"><input type="checkbox" id="facTv"> 방송수상기(TV)</label>
+        <label class="choice"><input type="checkbox" id="facAlarm"> 단독경보형감지기</label>
+        <label class="choice"><input type="checkbox" id="facCamera"> 세대 내 영상정보 송출 장치</label>
       </div>
     </section>
 
@@ -159,11 +219,23 @@
         <p class="err">동의 여부를 선택해 주세요.</p>
       </div>
       </div>
+      <div id="consentPart3">
+      <div class="consent-text" id="consentText3" style="margin-top:16px"></div>
+      <div class="fld" data-req="consent3">
+        <p class="consent-q" id="consentQ3"></p>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="consent3" value="yes"> 동의함</label>
+          <label class="choice"><input type="radio" name="consent3" value="no"> 동의하지 않음</label>
+        </div>
+        <p class="err">동의 여부를 선택해 주세요.</p>
+      </div>
+      </div>
     </section>
 
     <section class="card">
+      <div id="sigPart">
       <h2>서명</h2>
-      <p class="notice" id="sigGuide">본인은 "개인정보 수집 및 이용", "개인정보의 제3자 제공" 내용을 읽고 명확히 이해하였습니다. 아래 칸에 세대주(동의자) 본인이 서명해 주세요.</p>
+      <p class="notice" id="sigGuide" data-label="sigGuide">본인은 "개인정보 수집 및 이용", "개인정보의 제3자 제공" 내용을 읽고 명확히 이해하였습니다. 아래 칸에 세대주(동의자) 본인이 서명해 주세요.</p>
       <div class="fld" data-req="sig">
         <div class="sig-wrap" id="sigWrap">
           <canvas id="sig" aria-label="서명 입력란"></canvas>
@@ -171,6 +243,7 @@
         </div>
         <p class="err">서명해 주세요.</p>
         <div class="btns"><button type="button" id="sigClear">서명 지우기</button></div>
+      </div>
       </div>
       <p class="notice">작성일: <span id="today"></span></p>
     </section>

@@ -13,8 +13,9 @@ $('region').append(...REGIONS.map((r) => option(r.region, usable(r) ? r.region :
 function fillVersions() {
   const { versions } = REGIONS.find((r) => r.region === $('region').value);
   $('version').replaceChildren(...versions.map((v) => {
-    const [y, m, d] = v.date.split('-').map(Number);
-    return option(v.id, `${v.year}년 (${v.revision}, ${y}.${m}.${d}.)${v.pending ? ' 준비 중' : ''}`, Boolean(v.pending));
+    // 차수를 적지 않거나 개정 '월'까지만 알 수 있는 준칙도 있다.
+    const date = `${v.date.split('-').map(Number).join('.')}.`;
+    return option(v.id, `${v.year}년 (${[v.revision, date].filter(Boolean).join(', ')})${v.pending ? ' 준비 중' : ''}`, Boolean(v.pending));
   }));
   $('version').value = versions.find((v) => !v.pending).id;
 }

@@ -40,13 +40,17 @@ resolvePage().then((page) => {
 
 function start(page) {
 const { format } = page;
+const hidden = format.hide || [];
+buildCars();
+$('userTypes').innerHTML = (format.userTypes || []).map((t) => `<label class="choice"><input type="radio" name="userType" value="${t}"> ${t}</label>`).join('');
+$('evacNotes').innerHTML = format.evacNotes || '';
 document.title = `${page.apt} 입주자명부 작성`;
 $('aptName').textContent = page.apt;
 $('formatIntro').textContent = format.intro;
 $('familyTitle').textContent = format.familyLabel;
 $('consentTitle').textContent = format.consentTitle;
 Object.entries(format.labels || {}).forEach(([key, label]) => {
-  document.querySelectorAll(`[data-label="${key}"]`).forEach((el) => { el.textContent = label; });
+  document.querySelectorAll(`[data-label="${key}"]`).forEach((el) => { el.textContent = label; el.hidden = !label; });
   document.querySelectorAll(`[data-placeholder="${key}"]`).forEach((el) => { el.placeholder = label; });
 });
 format.consent.forEach((c, i) => {
@@ -54,12 +58,26 @@ format.consent.forEach((c, i) => {
   $(`consentQ${i + 1}`).textContent = c.question;
 });
 document.querySelectorAll('[data-field]').forEach((el) => { el.hidden = !format.fields[el.dataset.field]; });
+document.querySelectorAll('[data-hide]').forEach((el) => { el.hidden = hidden.includes(el.dataset.hide); });
 $('consentPart2').hidden = format.consent.length < 2;
+$('consentPart3').hidden = format.consent.length < 3;
+$('sigPart').hidden = Boolean(format.noSignature);
 $('previewNote').hidden = !page.preview;
 $('loading').hidden = true;
 $('content').hidden = false;
 $('birth').max = todayIso;
 $('today').textContent = `${now.getFullYear()}년 ${now.getMonth() + 1}월 ${now.getDate()}일`;
+
+// 차량: 서식의 칸 수(format.cars)만큼 줄을 만든다.
+function buildCars() {
+  const count = format.cars || 2;
+  $('carMax').textContent = count;
+  $('cars').innerHTML = Array.from({ length: count }, (_, i) => i + 1).map((n) => `<div class="car-item">
+    <div class="car-row"><input type="text" id="car${n}" placeholder="차량번호${n === 1 ? ' 예) 12가3456' : ''}" aria-label="차량번호 ${n}"><input type="text" id="carType${n}" placeholder="차종" data-placeholder="carType" data-hide="carType" aria-label="차종 ${n}"></div>
+    <div class="car-row" data-field="carDetail"><input type="text" id="carTag${n}" placeholder="비표번호(주차 스티커 번호)" aria-label="비표번호 ${n}"><input type="text" id="carOwner${n}" placeholder="차주(법인차량은 법인명)" aria-label="차주 ${n}"></div>
+    <div class="car-checks"><label data-field="carEv"><input type="checkbox" id="carEv${n}"> 전기차</label><label data-field="carDetail"><input type="checkbox" id="carDisabled${n}"> 장애인 차량</label></div>
+  </div>`).join('');
+}
 
 // 가족사항: 한 칸으로 시작해 계속 추가
 const fam = $('family');
@@ -80,6 +98,7 @@ function addFamily(focus) {
       <div><label>성명</label><input type="text" class="famName"></div>
       <div data-field="familyBirth"><label>${byDate ? '생년월일' : '생년'} <small style="font-weight:400;color:var(--muted)">(선택)</small></label>${byDate ? `<input type="date" class="famBirth" max="${todayIso}">` : '<input type="text" class="famBirth" inputmode="numeric" maxlength="4" placeholder="예) 1985">'}</div>
       <div data-field="familyPhone"><label>연락처</label><input type="tel" class="famPhone" inputmode="tel" placeholder="010-0000-0000"></div>
+      <div data-field="familyNote"><label>비고 <small style="font-weight:400;color:var(--muted)">(선택)</small></label><input type="text" class="famNote"></div>
       <label class="fam-dis" data-field="familyDisabled"><input type="checkbox" class="famDis"> 장애인 <small style="font-weight:400;color:var(--muted)">(선택)</small></label>
     </div>`;
   if (!byDate) it.querySelector('.famBirth').addEventListener('input', (e) => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 4); });
@@ -111,7 +130,7 @@ document.querySelectorAll('input[name=petYn]').forEach((el) => el.addEventListen
   $(n).addEventListener('input', (e) => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 2); if (e.target.value) $(c).checked = true; }));
 [['petDog', 'petDogKind'], ['petCat', 'petCatKind'], ['petEtc', 'petEtcKind']].forEach(([c, k]) =>
   $(k).addEventListener('input', (e) => { if (e.target.value.trim()) $(c).checked = true; }));
-['consent1', 'consent2'].forEach((n) => document.querySelectorAll(`input[name=${n}]`).forEach((el) =>
+['consent1', 'consent2', 'consent3'].forEach((n) => document.querySelectorAll(`input[name=${n}]`).forEach((el) =>
   el.addEventListener('change', () => { clearErr(n); })));
 
 // 전화번호 자동 하이픈
@@ -130,7 +149,7 @@ function fmtPhone(v) {
 }
 addFamily(false);
 $('famAdd').addEventListener('click', () => addFamily(true));
-['phone1', 'phone2', 'ownerPhone'].forEach((id) => $(id).addEventListener('input', (e) => { e.target.value = fmtPhone(e.target.value); }));
+['phone1', 'phone2', 'ownerPhone', 'workPhone'].forEach((id) => $(id).addEventListener('input', (e) => { e.target.value = fmtPhone(e.target.value); }));
 ['dong', 'ho'].forEach((id) => $(id).addEventListener('input', (e) => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 5); }));
 
 // 오류 표시 해제
@@ -204,10 +223,9 @@ function validate() {
   if (format.fields.email && v('email') && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email'))) bad.push('email');
   if (!kindVal()) bad.push('kind');
   if (kindVal() === 'user' && !v('ownerName')) bad.push('ownerName');
-  if (!consentVal('consent1')) bad.push('consent1');
-  if (format.consent.length > 1 && !consentVal('consent2')) bad.push('consent2');
+  format.consent.forEach((_, i) => { if (!consentVal(`consent${i + 1}`)) bad.push(`consent${i + 1}`); });
   // 서명이 곧 동의인 서식에서는 동의하지 않으면 서명을 받지 않는다.
-  if (!signed && !(format.consentBySignature && consentVal('consent1') === 'no')) bad.push('sig');
+  if (!format.noSignature && !signed && !(format.consentBySignature && consentVal('consent1') === 'no')) bad.push('sig');
   document.querySelectorAll('[data-req]').forEach((f) => f.classList.toggle('invalid', bad.includes(f.dataset.req)));
   if (bad.length) {
     const first = fld(bad[0]);
@@ -219,26 +237,34 @@ function validate() {
 
 // ===== 입력 내용 모으기 =====
 const text = (id) => $(id).value.trim();
+const picked = (name) => document.querySelector(`input[name=${name}]:checked`)?.value;
 function collect() {
-  const { familyBirth, familyPhone, familyDisabled, email, note } = format.fields;
+  const { familyBirth, familyPhone, familyDisabled, familyNote, email, note } = format.fields;
   return {
     dong: text('dong'), ho: text('ho'), moveIn: text('moveIn'), name: text('name'), birth: text('birth'),
+    nameHanja: text('nameHanja'), work: { name: text('workName'), phone: text('workPhone') }, tv: picked('tv'),
     phone1: text('phone1'), phone2: text('phone2'), email: email ? text('email') : '',
-    cars: [1, 2].map((n) => ({ no: text(`car${n}`), type: text(`carType${n}`) })),
+    cars: Array.from({ length: format.cars || 2 }, (_, i) => i + 1).map((n) => ({
+      no: text(`car${n}`), type: text(`carType${n}`), tag: text(`carTag${n}`), owner: text(`carOwner${n}`), ev: $(`carEv${n}`).checked, disabled: $(`carDisabled${n}`).checked,
+    })),
     family: [...document.querySelectorAll('.fam-item')].map((it) => ({
       relation: it.querySelector('.famRel').value.trim(), name: it.querySelector('.famName').value.trim(),
       birth: familyBirth ? it.querySelector('.famBirth').value.trim() : '',
       phone: familyPhone ? it.querySelector('.famPhone').value.trim() : '',
+      note: familyNote ? it.querySelector('.famNote').value.trim() : '',
       disabled: Boolean(familyDisabled) && it.querySelector('.famDis').checked,
-    })).filter((f) => f.relation || f.name || f.birth || f.phone || f.disabled),
+    })).filter((f) => f.relation || f.name || f.birth || f.phone || f.note || f.disabled),
     pets: petVal(),
     petInfo: Object.fromEntries([['dog', 'petDog'], ['cat', 'petCat'], ['etc', 'petEtc']].map(([k, id]) =>
-      [k, { on: $(id).checked, kind: text(`${id}Kind`), count: text(`${id}N`) }])),
-    kind: kindVal(),
-    owner: { name: text('ownerName'), phone: text('ownerPhone'), address: text('ownerAddr') },
+      [k, { on: $(id).checked, kind: text(`${id}Kind`), count: text(`${id}N`), reg: k === 'dog' ? text('petDogReg') : '' }])),
+    petAgree: $('petAgree').checked,
+    kind: kindVal(), userType: picked('userType'), lease: { from: text('leaseFrom'), to: text('leaseTo') },
+    owner: { name: text('ownerName'), phone: text('ownerPhone'), address: text('ownerAddr'), rep: text('ownerRep'), manager: text('ownerManager') },
+    voter: text('voter'), evac: picked('evac'),
+    facilities: { tv: $('facTv').checked, alarm: $('facAlarm').checked, camera: $('facCamera').checked },
     note: note ? text('note') : '',
     consent: format.consent.map((_, i) => consentVal(`consent${i + 1}`)),
-    signature: trimmedSignature(),
+    signature: format.noSignature ? null : trimmedSignature(),
     date: new Date(),
   };
 }
@@ -302,22 +328,30 @@ $('pageTitle').addEventListener('click', () => {
 });
 function testFill() {
   const s = sampleData(now, format.fields);
-  ['dong', 'ho', 'moveIn', 'name', 'birth', 'phone1', 'phone2', 'email'].forEach((id) => { $(id).value = s[id]; });
-  s.cars.forEach((c, i) => { $(`car${i + 1}`).value = c.no; $(`carType${i + 1}`).value = c.type; });
+  ['dong', 'ho', 'moveIn', 'name', 'nameHanja', 'birth', 'phone1', 'phone2', 'email', 'voter'].forEach((id) => { $(id).value = s[id]; });
+  s.cars.forEach((c, i) => {
+    $(`car${i + 1}`).value = c.no; $(`carType${i + 1}`).value = c.type; $(`carTag${i + 1}`).value = c.tag || ''; $(`carOwner${i + 1}`).value = c.owner || '';
+    $(`carEv${i + 1}`).checked = Boolean(c.ev); $(`carDisabled${i + 1}`).checked = Boolean(c.disabled);
+  });
+  $('workName').value = s.work.name; $('workPhone').value = s.work.phone;
+  $('petDogReg').value = s.petInfo.dog.reg; $('petAgree').checked = s.petAgree;
+  $('leaseFrom').value = s.lease.from; $('leaseTo').value = s.lease.to; $('ownerRep').value = s.owner.rep; $('ownerManager').value = s.owner.manager;
+  $('facTv').checked = s.facilities.tv; $('facAlarm').checked = s.facilities.alarm; $('facCamera').checked = s.facilities.camera;
   fam.innerHTML = '';
   s.family.forEach((f) => {
     addFamily(false);
     const it = fam.lastElementChild;
     it.querySelector('.famRel').value = f.relation; it.querySelector('.famName').value = f.name;
     it.querySelector('.famBirth').value = f.birth; it.querySelector('.famPhone').value = f.phone;
-    it.querySelector('.famDis').checked = f.disabled;
+    it.querySelector('.famDis').checked = f.disabled; it.querySelector('.famNote').value = f.note || '';
   });
   [['petDog', s.petInfo.dog], ['petCat', s.petInfo.cat], ['petEtc', s.petInfo.etc]].forEach(([id, p]) => {
     $(id).checked = p.on; $(`${id}Kind`).value = p.kind; $(`${id}N`).value = p.count;
   });
   $('ownerName').value = s.owner.name; $('ownerPhone').value = s.owner.phone; $('ownerAddr').value = s.owner.address;
-  [['petYn', s.pets], ['kind', s.kind], ['consent1', s.consent[0]], ['consent2', s.consent[1]]].forEach(([n, v]) => {
-    const el = document.querySelector(`input[name=${n}][value=${v}]`);
+  [['petYn', s.pets], ['kind', s.kind], ['tv', s.tv], ['evac', s.evac], ['userType', s.userType], ...s.consent.map((v, i) => [`consent${i + 1}`, v])].forEach(([n, v]) => {
+    const el = document.querySelector(`input[name=${n}][value="${v}"]`);
+    if (!el) return;
     el.checked = true; el.dispatchEvent(new Event('change'));
   });
   ctx.clearRect(0, 0, canvas.width, canvas.height);

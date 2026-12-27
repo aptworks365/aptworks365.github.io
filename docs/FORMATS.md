@@ -13,7 +13,30 @@
 | `seoul-17` | 서울특별시 제17차 (2023. 9. 26.) | 사용 가능 | 준칙 전문 HWP, 별지 제1호 |
 
 원문 파일은 [서울시 주택 분야 누리집](https://news.seoul.go.kr/citybuild/archives/1648)과 [부천시 공동주택 포털](https://apt.bucheon.go.kr/site/program/board/basicboard/list?boardtypeid=27478&menuid=160003003002)(경기도 준칙)에서 받을 수 있습니다.
-경기도와 서울특별시 외 15개 시·도는 별지 원문을 확인하지 못해 '준비 중'으로만 나옵니다.
+
+### 그 밖의 지역 (지역마다 최신 준칙 하나)
+
+| id | 준칙 | 별지 | 원문 | 최신 확인 |
+|---|---|---|---|---|
+| `busan-15` | 부산광역시 제15차 (2025. 12. 11.) | 별지 제1호·제1-1호 (53~55쪽) | [링크](https://namc.molit.go.kr/board/boardRead.do?menu=2&boardGroup=selfRule&boardNum=5352) | △ |
+| `daegu-14` | 대구광역시 제14차 (2025. 12. 3.) | 별지 제1호 (51쪽). 차수는 게시글 제목 기준 | [링크](https://namc.molit.go.kr/board/boardRead.do?menu=2&boardGroup=selfRule&boardNum=5356) | △ |
+| `incheon-12` | 인천광역시 제12차 (2026. 2. 25.) | 별지 제1호 (57쪽) | [링크](https://namc.molit.go.kr/board/boardRead.do?menu=2&boardGroup=selfRule&boardNum=5357) | ○ |
+| `gwangju-15` | 광주광역시 제15차 (2026. 6. 23.) | 별지 제1호 (74쪽) | [링크](https://namc.molit.go.kr/board/boardRead.do?menu=2&boardGroup=selfRule&boardNum=5705) | △ |
+| `jeonnam-25` | 전라남도 (2025. 11., 차수·날짜 표기 없음) | 별지 제1호 (103쪽) | [링크](https://namc.molit.go.kr/board/boardRead.do?menu=2&boardGroup=selfRule&boardNum=5358) | △ |
+| `daejeon-22` | 대전광역시 제22차 (2026. 10. 14.) | 별지 제1호 (58쪽) | [링크](https://www.daejeon.go.kr/urb/UrbNormalboardView.do?boardId=normal_0033&menuSeq=1246&ntatcSeq=1524632609) | ○ |
+| `ulsan-26` | 울산광역시 (2026. 2. 20., 차수 표기 없음) | 별지 제1호 (51쪽) | [링크](https://namc.molit.go.kr/board/boardRead.do?menu=2&boardGroup=selfRule&boardNum=5541) | △ |
+| `sejong-14` | 세종특별자치시 제14차 (2026. 12. 24.) | 별지 제1호·제1호의2 (68~69쪽) | [링크](https://www.sejong.go.kr/bbs/R1111/view.do?nttId=B000000167296Ot7wI6r&mno=sub01_1102) | ○ |
+| `gangwon-15` | 강원특별자치도 제15차 (2026. 7. 9.) | 별지 제1호 (52쪽) | [링크](https://namc.molit.go.kr/board/boardRead.do?menu=2&boardGroup=selfRule&boardNum=5706) | △ |
+| `chungbuk-21` | 충청북도 제21차 (2026. 6. 30.) | 별지 제1호. 공고 첨부파일 이름은 "개정(안)" | [링크](https://www.chungbuk.go.kr/www/selectGosiPblancView.do?key=422&no=68823) | ○ |
+| `chungnam-17` | 충청남도 제17차 (2026. 5. 28.) | 별지 제1호·제2호 (61~62쪽) | [링크](https://namc.molit.go.kr/board/boardRead.do?menu=2&boardGroup=selfRule&boardNum=5536) | ○ |
+| `jeonbuk-13` | 전북특별자치도 제13차 (2026. 6. 19.) | 별지 제1호 (46쪽) | [링크](https://namc.molit.go.kr/board/boardRead.do?menu=2&boardGroup=selfRule&boardNum=5539) | △ |
+| `gyeongbuk-25` | 경상북도 (2025. 12. 3., 차수 표기 없음) | 별지 제1호 (53쪽) | [링크](https://namc.molit.go.kr/board/boardRead.do?menu=2&boardGroup=selfRule&boardNum=5359) | △ |
+| `gyeongnam-25` | 경상남도 (2025. 11., 차수 표기 없음) | 별지 제1호 (53쪽) | [링크](https://namc.molit.go.kr/board/boardRead.do?menu=2&boardGroup=selfRule&boardNum=5540) | △ |
+| `jeju-26` | 제주특별자치도 (2026. 4. 30., 차수 표기 없음) | 별지 제1호 (55쪽) | [링크](https://namc.molit.go.kr/board/boardRead.do?menu=2&boardGroup=selfRule&boardNum=5542) | △ |
+
+최신 확인(2026. 12. 27.): ○ 는 해당 시·도 누리집에서도 확인한 것, △ 는 중앙 공동주택관리 분쟁조정위원회 자치규약 게시판(namc.molit.go.kr)과 검색에서 더 새로운 개정을 찾지 못했지만 시·도 누리집에서는 확인하지 못한 것입니다. 이 게시판은 시·도보다 늦게 올라올 수 있습니다(세종 제14차, 대전 제22차가 그랬습니다).
+
+광주광역시와 전라남도는 2026. 7. 1. 전남광주통합특별시가 되었습니다. 통합 준칙은 찾지 못해, 옛 구역별 준칙을 '전남광주통합특별시 (옛 광주광역시)', '(옛 전라남도)'로 나누어 둡니다. 통합 준칙이 나오면 새 지역 항목으로 더하고 기존 id 는 지우지 않습니다.
 
 ## 경기도 차수별 차이
 
@@ -42,19 +65,33 @@
 - 제17차: 동의 여부 칸 없이 서명으로 동의하는 서식이라, 입주민이 '동의하지 않음'을 고르면 동의자 이름과 서명을 비워 둡니다. 원문에서 날짜 없이 한 번 더 나오는 '년 월 일' 줄은 뺐습니다.
 - 맨 위의 `[별지 제1호서식]` 표시는 넣지 않습니다.
 
+그 밖의 지역 서식은 문구를 원문에서 그대로 옮겼고, 다음이 다릅니다.
+
+- 맨 위의 `[별지 제1호 서식]` 표시는 넣지 않고, 칸이 모자라면 가족 줄이 늘어납니다. 주소의 '도(시) 시(군·구) 로 번지' 같은 밑글자는 입력한 주소로 바뀝니다.
+- 세종·전북·경북: 원문의 '가축' 칸을 '반려동물'로 적습니다.
+- 인천·광주·전남·울산·강원·제주: 동의 여부 칸 없이 서명으로 동의하는 서식입니다. 작성 화면에서는 동의 여부를 묻고, '동의하지 않음'이면 동의자 이름과 서명을 비웁니다.
+- 경남·경북: '동의합니다 / 동의 안합니다' 서명 칸 가운데 답에 맞는 쪽에 서명이 들어갑니다. 경북은 두 항목에 모두 동의했을 때만 '동의합니다' 쪽입니다.
+- 부산: 가족 생년월일 칸이 주민등록번호 모양(`( )-( )******`)입니다. 앞 여섯 자리만 생년월일로 채우고 뒷자리 첫 숫자는 받지 않아 비워 둡니다. 동의서의 '제공·위탁 받는 자' 칸과 '파기일'은 원문도 비어 있어 관리사무소가 적어야 합니다.
+- 대전: 원문에 서명 칸이 없어 작성 화면에서도 서명을 받지 않습니다. 반려동물 괄호에는 종류와 수를 적습니다.
+- 세종: 구비서류의 '18세 이상 세대원 동의서'와 별지 제2호(재난취약계층 신청서)는 따로 받아야 합니다.
+- 충남: 미성년자 보호자 서명은 받지 않아 비워 둡니다.
+
 ## 지역이나 연도를 추가하는 방법
 
 1. 준칙 전문에서 입주자명부 별지 서식을 확인합니다. 확인하지 못한 서식은 추가하지 않습니다.
-2. 같은 지역이면 `js/formats/<지역>.js` 의 `versions` 에 항목을 더하고, 새 지역이면 `gyeonggi.js` 를 참고해 파일을 만든 뒤 `js/formats/index.js` 의 `REGIONS` 에 넣습니다. 최신 차수를 맨 앞에 둡니다.
+2. 같은 지역이면 `js/formats/<지역>.js` 의 `versions` 에 항목을 더하고, 새 지역이면 표 조각을 모아 둔 `parts.js` 와 비슷한 지역 파일을 참고해 파일을 만든 뒤 `js/formats/index.js` 의 `REGIONS` 에 넣습니다. 최신 차수를 맨 앞에 둡니다.
 
 | 항목 | 뜻 |
 |---|---|
-| `id` | `영문지역-차수`. 발급된 주소에 저장되므로 한번 쓰면 바꾸지 않습니다. |
-| `year`, `revision`, `date` | 생성 페이지의 연도 선택에 나오는 값 |
-| `fields` | 작성 화면에 보일 선택 칸 (`email`, `familyBirth`: `'year'` 또는 `'date'`, `familyPhone`, `familyDisabled`, `pets`, `petKind`: 개·고양이 품종, `note`: 기타사항) |
+| `id` | `영문지역-차수`(차수가 없으면 연도 두 자리). 발급된 주소에 저장되므로 한번 쓰면 바꾸지 않습니다. |
+| `year`, `revision`, `date` | 생성 페이지의 연도 선택에 나오는 값. 차수가 없으면 `revision` 은 빈 문자열, 날짜를 모르면 `date` 는 `YYYY-MM` |
+| `fields` | 작성 화면에 보일 선택 칸 (`email`, `familyBirth`: `'year'` 또는 `'date'`, `familyPhone`, `familyDisabled`, `pets`, `petKind`: 개·고양이 품종, `note`: 기타사항, `familyNote`: 가족 비고, `nameHanja`, `work`: 근무처, `tv`, `carEv`: 전기차, `carDetail`: 비표번호·차주·장애인, `kindFamily`: 소유자의 배우자·직계존비속을 따로 고르기, `userDetail`: 사용 형태·계약 기간, `petReg`: 동물등록번호, `voter`: 의사결정권 행사자, `evac`: 대피지원 신청, `facilities`: 설비) |
+| `hide` | 항상 나오는 칸 가운데 숨길 것 (`phone2`, `carType`) |
+| `cars` | 차량 줄 수 (기본 2, 최대 4) |
+| `noSignature` | 원문에 서명 칸이 없으면 `true` |
 | `labels` | 작성 화면의 칸 이름을 서식에 맞게 바꿀 때 (선택) |
 | `consentBySignature` | 동의 여부 칸 없이 서명으로 동의하는 서식이면 `true` (선택) |
-| `consent` | 작성 화면에 보일 동의 내용 한두 가지 (`title`, `html`, `question`) |
+| `consent` | 작성 화면에 보일 동의 내용 한 가지에서 세 가지 (`title`, `html`, `question`) |
 | `sheets(d, aptName)` | 입력 내용으로 A4 한 장마다 HTML 하나를 만들어 배열로 돌려주는 함수. 입력값은 `esc()` 를 거칩니다. |
 
 3. `npm test` 를 돌리고, 생성 페이지 미리보기를 원문과 나란히 놓고 확인합니다.

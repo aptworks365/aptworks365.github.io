@@ -2,13 +2,26 @@
 // 별지 서식 원문을 확인하지 못한 지역은 versions 를 비워 둔다(생성 페이지에 '준비 중'으로 나온다).
 import gyeonggi from './gyeonggi.js';
 import seoul from './seoul.js';
+import busan from './busan.js';
+import daegu from './daegu.js';
+import incheon from './incheon.js';
+import gwangju from './gwangju.js';
+import daejeon from './daejeon.js';
+import ulsan from './ulsan.js';
+import sejong from './sejong.js';
+import gangwon from './gangwon.js';
+import chungbuk from './chungbuk.js';
+import chungnam from './chungnam.js';
+import jeonbuk from './jeonbuk.js';
+import jeonnam from './jeonnam.js';
+import gyeongbuk from './gyeongbuk.js';
+import gyeongnam from './gyeongnam.js';
+import jeju from './jeju.js';
 
-const pendingRegions = [
-  '부산광역시', '대구광역시', '인천광역시', '광주광역시', '대전광역시', '울산광역시', '세종특별자치시',
-  '강원특별자치도', '충청북도', '충청남도', '전북특별자치도', '전라남도', '경상북도', '경상남도', '제주특별자치도',
-].map((region) => ({ region, versions: [] }));
-
-export const REGIONS = [gyeonggi, seoul, ...pendingRegions];
+export const REGIONS = [
+  gyeonggi, seoul, busan, daegu, incheon, gwangju, jeonnam, daejeon, ulsan, sejong,
+  gangwon, chungbuk, chungnam, jeonbuk, gyeongbuk, gyeongnam, jeju,
+];
 
 export function findFormat(id) {
   for (const { region, versions } of REGIONS) {

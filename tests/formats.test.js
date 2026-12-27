@@ -43,6 +43,35 @@ test('가족이 많아도 모두 들어간다', () => {
   for (const { id } of ready) family.forEach((f) => assert.ok(render(id, { family }).includes(f.name), `${id} ${f.name}`));
 });
 
+test('17개 시·도 옛 구역마다 고를 수 있는 서식이 있다', () => {
+  assert.equal(REGIONS.length, 17);
+  REGIONS.forEach((r) => assert.ok(r.versions.some((v) => !v.pending), r.region));
+});
+
+test('빈 칸이 많아도 서식이 깨지지 않는다', () => {
+  const empty = { family: [], cars: [], phone2: '', pets: undefined, kind: undefined, work: undefined, lease: undefined, facilities: undefined, tv: undefined, evac: undefined };
+  for (const { id } of ready.filter((v) => !/^(gyeonggi|seoul)/.test(v.id))) assert.ok(!render(id, empty).includes('undefined'), id);
+});
+
+test('소유자를 고르면 소유자 정보 칸을 비운다', () => {
+  for (const { id } of ready) assert.ok(!render(id, { kind: 'owner' }).includes('이소유'), id);
+  assert.match(render('jeju-26', { kind: 'family' }), /✓<\/span>소유자의 배우자나 직계존비속/);
+});
+
+test('서명으로 동의하는 서식은 동의하지 않으면 서명을 넣지 않는다', () => {
+  const signature = 'data:image/png;base64,AA';
+  for (const v of ready.filter((x) => x.consentBySignature)) {
+    assert.ok(render(v.id, { signature, consent: ['yes'] }).includes(signature), v.id);
+    assert.ok(!render(v.id, { signature, consent: ['no'] }).includes(signature), v.id);
+  }
+});
+
+test('경상북도는 하나라도 동의하지 않으면 동의 안 함 쪽에 서명한다', () => {
+  const after = (consent) => render('gyeongbuk-25', { signature: 'data:x', consent }).split('★')[1].includes('data:x');
+  assert.equal(after(['yes', 'yes']), false);
+  assert.equal(after(['yes', 'no']), true);
+});
+
 test('관리소명에서 아파트명을 얻는다', () => {
   assert.equal(toAptName(' 가나아파트  관리사무소 '), '가나아파트');
   assert.equal(toAptName('가나아파트'), '가나아파트');

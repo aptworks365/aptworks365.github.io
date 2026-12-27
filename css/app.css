@@ -27,6 +27,9 @@ input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1p
 .inline span { flex: none; }
 .row-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .car-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+.car-checks { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 19px; }
+.car-checks label { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; }
+.car-checks input { width: 24px; height: 24px; margin: 0; }
 .fam-item { border: 1px solid var(--line); border-radius: 10px; padding: 14px; margin-bottom: 12px; background: #fafbfc; }
 .fam-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-weight: 700; color: var(--accent); }
 .fam-head button { font-size: 18px; padding: 6px 14px; color: var(--error); border-color: #e3b5b0; }
