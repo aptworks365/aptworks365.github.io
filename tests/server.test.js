@@ -15,7 +15,7 @@ test('페이지를 만들고 조회하면 이메일은 내려오지 않는다', 
   assert.equal(s.mails[0].to, page.email);
   assert.ok(s.mails[0].body.includes(`r/?${code}`));
   const got = s.get(code);
-  assert.deepEqual(got, { ok: true, apt: '가나아파트', format: 'gyeonggi-23', pdfPassword: '' });
+  assert.deepEqual(got, { ok: true, version: got.version, apt: '가나아파트', format: 'gyeonggi-23', pdfPassword: '' });
 });
 
 test('제출한 PDF는 저장된 관리소 이메일로만 간다', () => {
@@ -54,4 +54,12 @@ test('확인 메일을 못 보내면 페이지를 남기지 않는다', () => {
   const s = loadServer({ sendEmail: () => { throw new Error('bounce'); } });
   assert.equal(s.post(page).ok, false);
   assert.equal([...s.store.keys()].filter((k) => k.startsWith('page:')).length, 0);
+});
+
+test('성공과 실패 응답 모두에 배포 버전이 담긴다', () => {
+  const s = loadServer();
+  const { code, version } = s.post(page);
+  assert.ok(Number.isInteger(version));
+  assert.equal(s.get(code).version, version);
+  assert.equal(s.get('').version, version);
 });

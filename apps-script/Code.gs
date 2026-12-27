@@ -9,6 +9,9 @@
  * 설정 방법은 apps-script/README.md 를 본다.
  */
 
+// 배포된 코드가 어느 것인지 밖에서 확인하는 값. 모든 응답에 담긴다. 이 파일을 고칠 때마다 올린다.
+const VERSION = 3;
+
 // 사이트 주소. 확인 메일의 링크에 쓰인다. 끝에 / 를 붙인다.
 const SITE_URL = 'https://aptworks365.github.io/';
 
@@ -129,10 +132,10 @@ function userError_(message) {
 function respond_(work) {
   let out;
   try {
-    out = Object.assign({ ok: true }, work());
+    out = Object.assign({ ok: true, version: VERSION }, work());
   } catch (err) {
     if (!err.forUser) console.error(err);
-    out = { ok: false, error: err.forUser ? err.message : '처리하는 중 문제가 생겼습니다. 잠시 뒤 다시 시도해 주세요.' };
+    out = { ok: false, version: VERSION, error: err.forUser ? err.message : '처리하는 중 문제가 생겼습니다. 잠시 뒤 다시 시도해 주세요.' };
   }
   return ContentService.createTextOutput(JSON.stringify(out)).setMimeType(ContentService.MimeType.JSON);
 }

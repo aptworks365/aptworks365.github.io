@@ -21,6 +21,9 @@ export const API_URL = 'https://script.google.com/macros/s/…/exec';
 ```
 
 `Code.gs` 를 고친 뒤에는 **배포 → 배포 관리 → 수정 → 버전: 새 버전 → 배포**를 해야 반영됩니다. URL은 그대로입니다.
+**새 배포**를 누르면 URL이 하나 더 생기고 원래 URL은 옛 코드로 남으니 주의합니다.
+
+반영됐는지는 웹 앱 URL을 브라우저로 열어 확인합니다. `"version"` 값이 `Code.gs` 의 `VERSION` 과 같으면 됩니다.
 
 ## 알아 둘 점
 
