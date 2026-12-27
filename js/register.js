@@ -101,7 +101,7 @@ document.querySelectorAll('input[name=kind]').forEach((el) => el.addEventListene
 // 동의 여부
 const consentVal = (n) => (document.querySelector(`input[name=${n}]:checked`) || {}).value;
 
-// 가축: 사육 '예'일 때 사육정보
+// 반려동물: 사육 '예'일 때 사육정보
 const petVal = () => (document.querySelector('input[name=petYn]:checked') || {}).value;
 document.querySelectorAll('input[name=petYn]').forEach((el) => el.addEventListener('change', () => {
   $('petBox').classList.toggle('show', petVal() === 'yes');
@@ -243,13 +243,13 @@ function collect() {
   };
 }
 
-// ===== PDF 만들기 =====
+// ===== 작성 완료: PDF를 만든다 =====
 let made = null;
 $('form').addEventListener('submit', async (e) => {
   e.preventDefault();
   if (!validate()) return;
   const btn = $('makePdf');
-  btn.disabled = true; btn.textContent = 'PDF 만드는 중…';
+  btn.disabled = true; btn.textContent = '잠시만 기다려 주세요…';
   try {
     const data = collect();
     const pdf = await renderPdf($('sheetHost'), format.sheets(data, page.apt), { password: page.password, creator: `${page.apt} 관리사무소` });
@@ -265,7 +265,7 @@ $('form').addEventListener('submit', async (e) => {
     console.error(err);
     alert('PDF를 만드는 중 문제가 생겼습니다. 다시 시도해 주세요.');
   } finally {
-    btn.disabled = false; btn.textContent = 'PDF 만들기';
+    btn.disabled = false; btn.textContent = '작성 완료';
   }
 });
 

@@ -84,7 +84,7 @@ function singleSheet({ email, familyRows, titleInTable, consent }) {
         ${famRows}
       </table>
       <table class="outer joined"><colgroup><col style="width:62px"><col style="width:70px"><col style="width:70px"><col></colgroup>
-        <tr><td rowspan="2" class="side">가<br>축</td><td colspan="2" class="lbl">사육 여부</td><td class="lbl">종류 등 사육정보</td></tr>
+        <tr><td rowspan="2" class="side">반려<br>동물</td><td colspan="2" class="lbl">사육 여부</td><td class="lbl">종류 등 사육정보</td></tr>
         <tr><td class="lbl">${box(d.pets === 'yes')}예</td><td class="lbl">${box(d.pets === 'no')}아니오</td><td class="ln">${petLines(d)}</td></tr>
       </table>
       <table class="outer joined">${cols}
@@ -175,7 +175,7 @@ function sheets23(d, aptName) {
           ${[vul(n.old, '노인'), vul(n.baby, '영유아'), vul(n.disabled, '장애인'), vul(0, '기타')].join(sp(6))}<br>
           <span style="font-size:11.5px">* 세대원 성명 옆 * 표시는 장애인</span><br>
           <span style="font-size:11.5px">※ 화재, 지진 등 긴급한 상황이 발생한 경우 신속한 대피 조치를 위한 정보로서, 기재를 생략할 수 있음</span></td></tr>
-      <tr><td rowspan="2" class="side">가<br>축</td>
+      <tr><td rowspan="2" class="side">반려<br>동물</td>
         <td class="lbl">사육 여부</td><td colspan="3">${box(d.pets === 'yes')}예${sp(12)}${box(d.pets === 'no')}아니오</td></tr>
       <tr><td class="lbl">종류 등<br>사육정보</td><td colspan="3" class="ln">${petLines(d)}</td></tr>
       ${ownerRows(d, '사택 등')}
