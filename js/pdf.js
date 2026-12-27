@@ -1,7 +1,7 @@
 // 서식 HTML을 A4 PDF로 만든다. 모든 처리는 브라우저 안에서만 이루어진다.
 const PAGE = { w: 210, h: 297, margin: 6 };
 
-export async function renderPdf(host, sheets, { password, creator }) {
+export async function renderPdf(host, sheets, { password, creator, title = '입주자 명부', scale = 2 }) {
   const { jsPDF } = window.jspdf;
   const options = { orientation: 'portrait', unit: 'mm', format: 'a4' };
   if (password) options.encryption = { userPassword: password, ownerPassword: password, userPermissions: ['print'] };
@@ -12,7 +12,7 @@ export async function renderPdf(host, sheets, { password, creator }) {
       host.innerHTML = sheets[i];
       await Promise.all([...host.querySelectorAll('img')].map((im) => (im.complete ? 0 : new Promise((r) => { im.onload = im.onerror = r; }))));
       if (document.fonts && document.fonts.ready) await document.fonts.ready;
-      const shot = await window.html2canvas(host.firstElementChild, { scale: 2, backgroundColor: '#ffffff', logging: false });
+      const shot = await window.html2canvas(host.firstElementChild, { scale, backgroundColor: '#ffffff', logging: false });
       let w = PAGE.w - PAGE.margin * 2, h = w * shot.height / shot.width;
       if (h > PAGE.h - PAGE.margin * 2) { h = PAGE.h - PAGE.margin * 2; w = h * shot.width / shot.height; }
       const img = shot.toDataURL('image/jpeg', 0.92);
@@ -23,8 +23,8 @@ export async function renderPdf(host, sheets, { password, creator }) {
   } finally {
     host.innerHTML = '';
   }
-  pdf.setProperties({ title: '입주자 명부', creator });
-  return { base64: pdf.output('datauristring').split(',')[1], images };
+  pdf.setProperties({ title, creator });
+  return { base64: pdf.output('datauristring').split(',')[1], blob: pdf.output('blob'), images };
 }
 
 // 작성일(yymmdd)_동_호_입주자명_작성시간(hhmmss).pdf — apps-script/Code.gs 의 NAME_PATTERN 과 맞춘다.

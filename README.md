@@ -5,7 +5,7 @@
 | 주소 | 화면 |
 |---|---|
 | `/` | 첫 화면 |
-| `/create.html` | 관리소용: 관리소명, 준칙 지역·연도, 받을 이메일을 입력하고 미리보기를 확인한 뒤 간략 주소를 발급 |
+| `/create.html` | 관리소용: 관리소명, 준칙 지역·연도, 받을 이메일을 입력하고 미리보기를 확인한 뒤 간략 주소를 발급. QR 코드가 든 입주민 안내문(A4 한 장 PDF)도 내려받음 |
 | `/r/?코드` | 입주민용: 입주자명부 작성. 작성한 PDF가 관리소 이메일로 발송됨 |
 
 ## 처음 설정
@@ -30,4 +30,4 @@ npm test    # 서식과 서버 코드 검사 (설치할 패키지 없음, Node 2
 ```
 
 지역·연도 추가 방법과 서식 출처는 [docs/FORMATS.md](docs/FORMATS.md)에 있습니다.
-글꼴 Pretendard(SIL OFL 1.1), html2canvas(MIT), jsPDF(MIT)를 포함하고 있습니다.
+글꼴 Pretendard(SIL OFL 1.1), html2canvas(MIT), jsPDF(MIT), qrcode-generator(MIT)를 포함하고 있습니다.
