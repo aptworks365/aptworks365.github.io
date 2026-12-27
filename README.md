@@ -12,7 +12,7 @@
 
 1. `apps-script/README.md` 대로 웹 앱을 배포하고, 받은 주소를 `js/config.js` 의 `API_URL` 에 넣습니다.
 2. GitHub 저장소 **Settings → Pages** 에서 Source 를 **Deploy from a branch**, 브랜치를 **main**, 폴더를 **/ (root)** 로 둡니다. 이후 `main` 에 push 하면 사이트에 반영됩니다.
-3. 사이트 주소가 `https://aptworks365.github.io/aptworks365/` 와 다르면 `apps-script/Code.gs` 의 `SITE_URL` 을 고칩니다.
+3. 사이트 주소가 `https://aptworks365.github.io/` 와 다르면 `apps-script/Code.gs` 의 `SITE_URL` 을 고칩니다.
 
 `API_URL` 이 비어 있으면 미리보기까지만 동작하고 주소 발급과 제출은 되지 않습니다.
 
