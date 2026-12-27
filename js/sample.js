@@ -12,7 +12,12 @@ export const SAMPLE = {
   petInfo: { dog: { on: true, kind: '말티즈', count: '1' }, cat: { on: false, kind: '', count: '' }, etc: { on: false, kind: '', count: '' } },
   kind: 'user',
   owner: { name: '이소유', phone: '010-9876-5432', address: '경기도 성남시 분당구 예시로 00' },
+  note: '',
   consent: ['yes', 'yes'],
 };
 export const isoDate = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-export const sampleData = (now = new Date()) => ({ ...SAMPLE, moveIn: isoDate(now), date: now, signature: null });
+// 가족의 생년월일을 받는 서식(fields.familyBirth === 'date')에는 생년 대신 날짜를 넣는다.
+export const sampleData = (now = new Date(), fields = {}) => ({
+  ...SAMPLE, moveIn: isoDate(now), date: now, signature: null,
+  family: SAMPLE.family.map((f) => ({ ...f, birth: fields.familyBirth === 'date' ? `${f.birth}-03-15` : f.birth })),
+});

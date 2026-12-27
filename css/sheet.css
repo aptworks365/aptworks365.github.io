@@ -43,3 +43,12 @@
 .sheet .terms p { margin: 0; }
 .sheet .ask { font-size: 12px; font-weight: 700; }
 .sheet .ask-boxes { float: right; padding-right: 12px; }
+
+/* 서울특별시 서식 */
+.sheet.seoul td.big-title { font-size: 24px; height: 52px; }
+.sheet.seoul .outer td { height: 30px; }
+.sheet.seoul .small { font-size: 11px; word-break: keep-all; }
+.sheet.seoul .part { font-size: 14px; font-weight: 700; margin: 14px 0 6px; }
+.sheet.seoul .consent-sheet p { word-break: keep-all; }
+.sheet.seoul table.rt { margin: 0 0 6px; }
+.sheet.seoul table.rt td { padding: 5px 7px; font-size: 12px; line-height: 1.6; word-break: keep-all; }

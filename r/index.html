@@ -48,12 +48,12 @@
           <p class="err">생년월일을 입력해 주세요.</p>
         </div>
         <div class="fld" data-req="phone1">
-          <label class="f req" for="phone1">연락처 1</label>
+          <label class="f req" for="phone1" data-label="phone1">연락처 1</label>
           <input type="tel" id="phone1" inputmode="tel" placeholder="010-0000-0000" autocomplete="tel">
-          <p class="err">연락처 1을 올바르게 입력해 주세요.</p>
+          <p class="err">전화번호를 올바르게 입력해 주세요.</p>
         </div>
         <div class="fld">
-          <label class="f" for="phone2">연락처 2</label>
+          <label class="f" for="phone2" data-label="phone2">연락처 2</label>
           <input type="tel" id="phone2" inputmode="tel" placeholder="선택 입력">
         </div>
         <div class="fld full" data-req="email" data-field="email">
@@ -62,9 +62,9 @@
           <p class="err">전자우편 주소를 올바르게 입력해 주세요.</p>
         </div>
         <div class="full">
-          <label class="f">차량번호 (최대 2대)</label>
-          <div class="car-row"><input type="text" id="car1" placeholder="차량번호 예) 12가3456"><input type="text" id="carType1" placeholder="차종"></div>
-          <div class="car-row"><input type="text" id="car2" placeholder="차량번호"><input type="text" id="carType2" placeholder="차종"></div>
+          <label class="f"><span data-label="car">차량번호</span> (최대 2대)</label>
+          <div class="car-row"><input type="text" id="car1" placeholder="차량번호 예) 12가3456"><input type="text" id="carType1" placeholder="차종" data-placeholder="carType"></div>
+          <div class="car-row"><input type="text" id="car2" placeholder="차량번호"><input type="text" id="carType2" placeholder="차종" data-placeholder="carType"></div>
         </div>
       </div>
     </section>
@@ -72,13 +72,13 @@
     <section class="card">
       <h2 id="familyTitle"></h2>
       <p class="hint" style="margin:0 0 6px">세대주를 제외한 세대원을 적어 주세요. 필요한 만큼 추가할 수 있습니다.</p>
-      <p class="hint" style="margin:0 0 12px" data-field="familyDetail">※ 생년과 장애인 여부는 화재, 지진 등 긴급한 상황이 발생한 경우 신속한 대피 조치를 위한 정보로서, 기재를 생략할 수 있습니다.</p>
+      <p class="hint" style="margin:0 0 12px" data-field="familyDisabled">※ 생년과 장애인 여부는 화재, 지진 등 긴급한 상황이 발생한 경우 신속한 대피 조치를 위한 정보로서, 기재를 생략할 수 있습니다.</p>
       <div id="family"></div>
       <button type="button" class="add" id="famAdd">+ 세대원 추가</button>
     </section>
 
-    <section class="card">
-      <h2>가축</h2>
+    <section class="card" data-field="pets">
+      <h2 data-label="pets">가축</h2>
       <label class="f">사육 여부</label>
       <div class="choices">
         <label class="choice"><input type="radio" name="petYn" value="yes"> 예</label>
@@ -87,15 +87,15 @@
       <div id="petBox">
         <div class="pet">
           <label class="pet-head"><input type="checkbox" id="petDog" aria-label="개"> 개</label>
-          <div class="pet-grid"><div><label for="petDogKind">품종</label><input type="text" id="petDogKind"></div><div><label for="petDogN">마리수</label><input type="text" id="petDogN" inputmode="numeric"></div></div>
+          <div class="pet-grid"><div data-field="petKind"><label for="petDogKind">품종</label><input type="text" id="petDogKind"></div><div><label for="petDogN" data-label="petCount">마리수</label><input type="text" id="petDogN" inputmode="numeric"></div></div>
         </div>
         <div class="pet">
           <label class="pet-head"><input type="checkbox" id="petCat" aria-label="고양이"> 고양이</label>
-          <div class="pet-grid"><div><label for="petCatKind">품종</label><input type="text" id="petCatKind"></div><div><label for="petCatN">마리수</label><input type="text" id="petCatN" inputmode="numeric"></div></div>
+          <div class="pet-grid"><div data-field="petKind"><label for="petCatKind">품종</label><input type="text" id="petCatKind"></div><div><label for="petCatN" data-label="petCount">마리수</label><input type="text" id="petCatN" inputmode="numeric"></div></div>
         </div>
         <div class="pet">
           <label class="pet-head"><input type="checkbox" id="petEtc" aria-label="기타"> 기타</label>
-          <div class="pet-grid"><div><label for="petEtcKind">종류</label><input type="text" id="petEtcKind"></div><div><label for="petEtcN">마리수</label><input type="text" id="petEtcN" inputmode="numeric"></div></div>
+          <div class="pet-grid"><div><label for="petEtcKind">종류</label><input type="text" id="petEtcKind"></div><div><label for="petEtcN" data-label="petCount">마리수</label><input type="text" id="petEtcN" inputmode="numeric"></div></div>
         </div>
       </div>
     </section>
@@ -119,7 +119,7 @@
             <p class="err">사용자인 경우 소유자 성명은 필수입니다.</p>
           </div>
           <div class="fld">
-            <label class="f" for="ownerPhone">소유자 전화</label>
+            <label class="f" for="ownerPhone" data-label="ownerPhone">소유자 전화</label>
             <input type="tel" id="ownerPhone" inputmode="tel">
           </div>
           <div class="full">
@@ -128,6 +128,12 @@
           </div>
         </div>
       </div>
+    </section>
+
+    <section class="card" data-field="note">
+      <h2>기타사항</h2>
+      <label class="f" for="note">관리사무소에 알릴 내용 (선택)</label>
+      <input type="text" id="note" maxlength="100">
     </section>
 
     <section class="card">
@@ -142,6 +148,7 @@
         </div>
         <p class="err">동의 여부를 선택해 주세요.</p>
       </div>
+      <div id="consentPart2">
       <div class="consent-text" id="consentText2" style="margin-top:16px"></div>
       <div class="fld" data-req="consent2">
         <p class="consent-q" id="consentQ2"></p>
@@ -150,6 +157,7 @@
           <label class="choice"><input type="radio" name="consent2" value="no"> 동의하지 않음</label>
         </div>
         <p class="err">동의 여부를 선택해 주세요.</p>
+      </div>
       </div>
     </section>
 

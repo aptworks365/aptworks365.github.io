@@ -24,7 +24,7 @@ function preview() {
   const apt = aptName() || '○○아파트';
   const format = findFormat($('version').value);
   $('aptHint').textContent = `서식에 “${apt} 관리사무소”처럼 들어갑니다.`;
-  $('papers').innerHTML = format.sheets(sampleData(), apt).map((s) => `<div class="paper">${s}</div>`).join('');
+  $('papers').innerHTML = format.sheets(sampleData(new Date(), format.fields), apt).map((s) => `<div class="paper">${s}</div>`).join('');
   fitPapers();
   if (!$('pageView').hidden) loadFrame();
 }

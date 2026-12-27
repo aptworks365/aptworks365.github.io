@@ -4,6 +4,9 @@ export const sp = (n) => '&nbsp;'.repeat(n);
 export const box = (on) => `<span class="chk">${on ? '✓' : ''}</span>`;
 export const val = (s) => `<span class="val">${esc(s)}</span>`;
 
+// 세로쓰기 칸: 글자마다 줄을 바꾼다.
+export const side = (s) => [...s].join('<br>');
+
 export function fmtDate(iso) {
   if (!iso) return '';
   const [y, m, d] = iso.split('-');

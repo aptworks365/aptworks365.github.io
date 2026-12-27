@@ -45,11 +45,16 @@ $('aptName').textContent = page.apt;
 $('formatIntro').textContent = format.intro;
 $('familyTitle').textContent = format.familyLabel;
 $('consentTitle').textContent = format.consentTitle;
+Object.entries(format.labels || {}).forEach(([key, label]) => {
+  document.querySelectorAll(`[data-label="${key}"]`).forEach((el) => { el.textContent = label; });
+  document.querySelectorAll(`[data-placeholder="${key}"]`).forEach((el) => { el.placeholder = label; });
+});
 format.consent.forEach((c, i) => {
   $(`consentText${i + 1}`).innerHTML = `<p><b>${c.title}</b></p>${c.html}`;
   $(`consentQ${i + 1}`).textContent = c.question;
 });
 document.querySelectorAll('[data-field]').forEach((el) => { el.hidden = !format.fields[el.dataset.field]; });
+$('consentPart2').hidden = format.consent.length < 2;
 $('previewNote').hidden = !page.preview;
 $('loading').hidden = true;
 $('content').hidden = false;
@@ -61,22 +66,23 @@ const fam = $('family');
 function renumberFamily() {
   const items = [...fam.querySelectorAll('.fam-item')];
   items.forEach((it, i) => {
-    it.querySelector('.fam-no').textContent = `${format.fields.familyDetail ? '세대원' : '가족'} ${i + 1}`;
+    it.querySelector('.fam-no').textContent = `${format.familyLabel === '세대원' ? '세대원' : '가족'} ${i + 1}`;
     it.querySelector('.famDel').style.visibility = items.length > 1 ? 'visible' : 'hidden';
   });
 }
 function addFamily(focus) {
   const it = document.createElement('div');
   it.className = 'fam-item';
+  const byDate = format.fields.familyBirth === 'date';
   it.innerHTML = `<div class="fam-head"><span class="fam-no"></span><button type="button" class="famDel">삭제</button></div>
     <div class="fam-grid">
       <div><label>세대주와 관계</label><input type="text" class="famRel" placeholder="예) 배우자, 자녀"></div>
       <div><label>성명</label><input type="text" class="famName"></div>
-      <div data-field="familyDetail"><label>생년 <small style="font-weight:400;color:var(--muted)">(선택)</small></label><input type="text" class="famBirth" inputmode="numeric" maxlength="4" placeholder="예) 1985"></div>
-      <div data-field="familyDetail"><label>연락처</label><input type="tel" class="famPhone" inputmode="tel" placeholder="010-0000-0000"></div>
-      <label class="fam-dis" data-field="familyDetail"><input type="checkbox" class="famDis"> 장애인 <small style="font-weight:400;color:var(--muted)">(선택)</small></label>
+      <div data-field="familyBirth"><label>${byDate ? '생년월일' : '생년'} <small style="font-weight:400;color:var(--muted)">(선택)</small></label>${byDate ? `<input type="date" class="famBirth" max="${todayIso}">` : '<input type="text" class="famBirth" inputmode="numeric" maxlength="4" placeholder="예) 1985">'}</div>
+      <div data-field="familyPhone"><label>연락처</label><input type="tel" class="famPhone" inputmode="tel" placeholder="010-0000-0000"></div>
+      <label class="fam-dis" data-field="familyDisabled"><input type="checkbox" class="famDis"> 장애인 <small style="font-weight:400;color:var(--muted)">(선택)</small></label>
     </div>`;
-  it.querySelector('.famBirth').addEventListener('input', (e) => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 4); });
+  if (!byDate) it.querySelector('.famBirth').addEventListener('input', (e) => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 4); });
   it.querySelector('.famPhone').addEventListener('input', (e) => { e.target.value = fmtPhone(e.target.value); });
   it.querySelector('.famDel').addEventListener('click', () => { it.remove(); renumberFamily(); });
   it.querySelectorAll('[data-field]').forEach((el) => { el.hidden = !format.fields[el.dataset.field]; });
@@ -199,8 +205,9 @@ function validate() {
   if (!kindVal()) bad.push('kind');
   if (kindVal() === 'user' && !v('ownerName')) bad.push('ownerName');
   if (!consentVal('consent1')) bad.push('consent1');
-  if (!consentVal('consent2')) bad.push('consent2');
-  if (!signed) bad.push('sig');
+  if (format.consent.length > 1 && !consentVal('consent2')) bad.push('consent2');
+  // 서명이 곧 동의인 서식에서는 동의하지 않으면 서명을 받지 않는다.
+  if (!signed && !(format.consentBySignature && consentVal('consent1') === 'no')) bad.push('sig');
   document.querySelectorAll('[data-req]').forEach((f) => f.classList.toggle('invalid', bad.includes(f.dataset.req)));
   if (bad.length) {
     const first = fld(bad[0]);
@@ -213,23 +220,24 @@ function validate() {
 // ===== 입력 내용 모으기 =====
 const text = (id) => $(id).value.trim();
 function collect() {
-  const { familyDetail, email } = format.fields;
+  const { familyBirth, familyPhone, familyDisabled, email, note } = format.fields;
   return {
     dong: text('dong'), ho: text('ho'), moveIn: text('moveIn'), name: text('name'), birth: text('birth'),
     phone1: text('phone1'), phone2: text('phone2'), email: email ? text('email') : '',
     cars: [1, 2].map((n) => ({ no: text(`car${n}`), type: text(`carType${n}`) })),
     family: [...document.querySelectorAll('.fam-item')].map((it) => ({
       relation: it.querySelector('.famRel').value.trim(), name: it.querySelector('.famName').value.trim(),
-      birth: familyDetail ? it.querySelector('.famBirth').value.trim() : '',
-      phone: familyDetail ? it.querySelector('.famPhone').value.trim() : '',
-      disabled: familyDetail && it.querySelector('.famDis').checked,
+      birth: familyBirth ? it.querySelector('.famBirth').value.trim() : '',
+      phone: familyPhone ? it.querySelector('.famPhone').value.trim() : '',
+      disabled: Boolean(familyDisabled) && it.querySelector('.famDis').checked,
     })).filter((f) => f.relation || f.name || f.birth || f.phone || f.disabled),
     pets: petVal(),
     petInfo: Object.fromEntries([['dog', 'petDog'], ['cat', 'petCat'], ['etc', 'petEtc']].map(([k, id]) =>
       [k, { on: $(id).checked, kind: text(`${id}Kind`), count: text(`${id}N`) }])),
     kind: kindVal(),
     owner: { name: text('ownerName'), phone: text('ownerPhone'), address: text('ownerAddr') },
-    consent: [consentVal('consent1'), consentVal('consent2')],
+    note: note ? text('note') : '',
+    consent: format.consent.map((_, i) => consentVal(`consent${i + 1}`)),
     signature: trimmedSignature(),
     date: new Date(),
   };
@@ -293,7 +301,7 @@ $('pageTitle').addEventListener('click', () => {
   if (taps >= 5) { taps = 0; clearTimeout(tapTimer); if ($('form').style.display !== 'none') testFill(); }
 });
 function testFill() {
-  const s = sampleData(now);
+  const s = sampleData(now, format.fields);
   ['dong', 'ho', 'moveIn', 'name', 'birth', 'phone1', 'phone2', 'email'].forEach((id) => { $(id).value = s[id]; });
   s.cars.forEach((c, i) => { $(`car${i + 1}`).value = c.no; $(`carType${i + 1}`).value = c.type; });
   fam.innerHTML = '';

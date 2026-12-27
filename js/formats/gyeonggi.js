@@ -1,8 +1,7 @@
 // 경기도 공동주택관리규약 준칙 [별지 제1호 서식] 입주자 명부
 // 문구와 표 구성은 각 차수 준칙 전문에서 옮겼다. 출처와 원문과 다른 점은 docs/FORMATS.md 참고.
-import { esc, sp, box, val, fmtDate, dateLine, signature, carLine, petLine, countVulnerable } from './common.js';
+import { esc, sp, box, val, side, fmtDate, dateLine, signature, carLine, petLine, countVulnerable } from './common.js';
 
-const side = (s) => [...s].join('<br>');
 const cols = '<colgroup><col style="width:62px"><col style="width:100px"><col><col style="width:116px"><col style="width:226px"></colgroup>';
 
 function headRows(d, { email }) {
@@ -209,6 +208,15 @@ function sheets23(d, aptName) {
   return [register, agreement];
 }
 
+// 제21차와 제22차의 별지 제1호 서식은 내용이 같다.
+const format21 = {
+  familyLabel: '가족사항',
+  fields: { email: true, pets: true, petKind: true },
+  consentTitle: '개인정보 수집·이용 및 제공 동의',
+  consent: consent21,
+  sheets: singleSheet({ email: true, familyRows: 2, titleInTable: false, consent: consent21 }),
+};
+
 export default {
   region: '경기도',
   versions: [
@@ -216,27 +224,26 @@ export default {
       id: 'gyeonggi-23', year: 2026, revision: '제23차', date: '2026-05-26',
       intro: '2026 경기도 관리규약 준칙(제23차)의 [별지 제1호 서식] 입주자 명부와 [별지 제1호의2 서식] 개인정보 수집·이용 및 제공 동의서를 함께 작성합니다.',
       familyLabel: '세대원',
-      fields: { email: true, familyDetail: true },
+      fields: { email: true, familyBirth: 'year', familyPhone: true, familyDisabled: true, pets: true, petKind: true },
       consentTitle: '개인정보 수집·이용 및 제공 동의서',
       consent: consent23,
       sheets: sheets23,
     },
-    // 제22차(2025. 11. 26.)는 별지 서식 원문을 확인하지 못해 선택할 수 없게 둔다.
-    { id: 'gyeonggi-22', year: 2025, revision: '제22차', date: '2025-11-26', pending: true },
+    {
+      id: 'gyeonggi-22', year: 2025, revision: '제22차', date: '2025-11-26',
+      intro: '2025 경기도 관리규약 준칙(제22차)의 [별지 제1호 서식] 입주자 명부를 작성합니다.',
+      ...format21,
+    },
     {
       id: 'gyeonggi-21', year: 2025, revision: '제21차', date: '2025-03-28',
       intro: '2025 경기도 관리규약 준칙(제21차)의 [별지 제1호 서식] 입주자 명부를 작성합니다.',
-      familyLabel: '가족사항',
-      fields: { email: true, familyDetail: false },
-      consentTitle: '개인정보 수집·이용 및 제공 동의',
-      consent: consent21,
-      sheets: singleSheet({ email: true, familyRows: 2, titleInTable: false, consent: consent21 }),
+      ...format21,
     },
     {
       id: 'gyeonggi-20', year: 2024, revision: '제20차', date: '2024-04-03',
       intro: '2024 경기도 관리규약 준칙(제20차)의 [별지 제1호 서식] 입주자 명부를 작성합니다.',
       familyLabel: '가족사항',
-      fields: { email: false, familyDetail: false },
+      fields: { pets: true, petKind: true },
       consentTitle: '개인정보 수집·이용 및 제공 동의',
       consent: consent20,
       sheets: singleSheet({ email: false, familyRows: 3, titleInTable: true, consent: consent20 }),
