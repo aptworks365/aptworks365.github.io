@@ -23,6 +23,10 @@ export const REGIONS = [
   gangwon, chungbuk, chungnam, jeonbuk, gyeongbuk, gyeongnam, jeju,
 ];
 
+// 생성 페이지의 지역 메뉴에 보일 지역. 다시 켜려면 위의 이름(예: busan)을 여기에 더한다.
+// 메뉴에서 뺀 지역도 findFormat 으로는 찾으므로, 이미 발급된 주소는 그대로 열린다.
+export const MENU_REGIONS = [gyeonggi, seoul];
+
 export function findFormat(id) {
   for (const { region, versions } of REGIONS) {
     const v = versions.find((x) => x.id === id && !x.pending);

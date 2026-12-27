@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { REGIONS, findFormat } from '../js/formats/index.js';
+import { REGIONS, MENU_REGIONS, findFormat } from '../js/formats/index.js';
 import { sampleData } from '../js/sample.js';
 import { toAptName } from '../js/names.js';
 
@@ -76,4 +76,9 @@ test('관리소명에서 아파트명을 얻는다', () => {
   assert.equal(toAptName(' 가나아파트  관리사무소 '), '가나아파트');
   assert.equal(toAptName('가나아파트'), '가나아파트');
   assert.equal(toAptName('관리사무소'), '');
+});
+
+test('메뉴에는 경기도와 서울만 보이고, 숨긴 지역의 발급된 주소는 열린다', () => {
+  assert.deepEqual(MENU_REGIONS.map((r) => r.region), ['경기도', '서울특별시']);
+  assert.equal(findFormat('busan-15').region, '부산광역시');
 });

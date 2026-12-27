@@ -1,4 +1,4 @@
-import { REGIONS, findFormat } from './formats/index.js';
+import { MENU_REGIONS, findFormat } from './formats/index.js';
 import { hasApi, createPage } from './api.js';
 import { sampleData } from './sample.js';
 import { toAptName } from './names.js';
@@ -8,10 +8,10 @@ const $ = (id) => document.getElementById(id);
 const option = (value, label, disabled) => Object.assign(document.createElement('option'), { value, textContent: label, disabled });
 const usable = (r) => r.versions.some((v) => !v.pending);
 
-$('region').append(...REGIONS.map((r) => option(r.region, usable(r) ? r.region : `${r.region} (준비 중)`, !usable(r))));
+$('region').append(...MENU_REGIONS.map((r) => option(r.region, usable(r) ? r.region : `${r.region} (준비 중)`, !usable(r))));
 
 function fillVersions() {
-  const { versions } = REGIONS.find((r) => r.region === $('region').value);
+  const { versions } = MENU_REGIONS.find((r) => r.region === $('region').value);
   $('version').replaceChildren(...versions.map((v) => {
     // 차수를 적지 않거나 개정 '월'까지만 알 수 있는 준칙도 있다.
     const date = `${v.date.split('-').map(Number).join('.')}.`;
