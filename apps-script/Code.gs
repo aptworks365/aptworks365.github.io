@@ -10,13 +10,13 @@
  */
 
 // 배포된 코드가 어느 것인지 밖에서 확인하는 값. 모든 응답에 담긴다. 이 파일을 고칠 때마다 올린다.
-const VERSION = 3;
+const VERSION = 4;
 
 // 사이트 주소. 확인 메일의 링크에 쓰인다. 끝에 / 를 붙인다.
 const SITE_URL = 'https://aptworks365.github.io/';
 
 const MAX_BYTES = 10 * 1024 * 1024; // PDF 최대 크기 10 MB
-const MAX_CREATE_PER_DAY = 20;      // 하루에 만들 수 있는 작성 페이지 수(낯선 주소로 메일을 보내는 악용 방지)
+const MAX_CREATE_PER_DAY = 500;     // 하루에 만들 수 있는 작성 페이지 수(낯선 주소로 메일을 보내는 악용 방지)
 
 const CODE_CHARS = 'abcdefghjkmnpqrstuvwxyz23456789'; // 헷갈리는 0 o 1 l i 제외
 const CODE_PATTERN = /^[a-z0-9]{7}$/;

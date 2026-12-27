@@ -44,8 +44,8 @@ test('잘못된 요청은 거절한다', () => {
 });
 
 test('하루 생성 수와 메일 한도를 지킨다', () => {
-  const s = loadServer();
-  for (let i = 0; i < 20; i++) assert.ok(s.post(page).ok);
+  const s = loadServer({ quota: 1000 });
+  for (let i = 0; i < 500; i++) assert.ok(s.post(page).ok);
   assert.equal(s.post(page).ok, false);
   assert.equal(loadServer({ quota: 0 }).post(page).ok, false);
 });

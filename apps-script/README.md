@@ -28,6 +28,6 @@ export const API_URL = 'https://script.google.com/macros/s/…/exec';
 ## 알아 둘 점
 
 - 하루에 보낼 수 있는 메일 수가 Google 계정 종류에 따라 정해져 있습니다([할당량](https://developers.google.com/apps-script/guides/services/quotas)). 한도를 넘으면 입주민에게 내일 다시 제출하라는 안내가 나옵니다.
-- 작성 페이지는 하루 20개까지 만들 수 있습니다(`MAX_CREATE_PER_DAY`).
+- 작성 페이지는 하루 500개까지 만들 수 있습니다(`MAX_CREATE_PER_DAY`).
 - 발급한 주소를 없애려면 **프로젝트 설정 → 스크립트 속성**에서 `page:코드` 를 지웁니다.
 - 보낸 메일은 이 계정의 보낸편지함에도 남을 수 있습니다. 입주자명부가 들어 있으니 계정 접근을 관리하고, 오래된 메일은 지우세요.
