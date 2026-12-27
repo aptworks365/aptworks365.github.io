@@ -1,0 +1,12 @@
+{
+  "name": "aptworks-mail-relay",
+  "private": true,
+  "type": "module",
+  "scripts": { "deploy": "wrangler deploy" },
+  "devDependencies": { "wrangler": "^4.0.0" },
+  "cloudflare": {
+    "bindings": {
+      "RELAY_KEY": { "description": "구글 드라이브의 'Apt Works 메일 설정' 시트에 있는 '중계 비밀키' 값을 그대로 붙여 넣으세요." }
+    }
+  }
+}

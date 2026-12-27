@@ -98,7 +98,7 @@ const old = (over = {}) => JSON.stringify({ apt: '옛아파트', format: 'seoul-
 test('setup 은 속성에 있던 주소를 시트로 옮기고, 여러 번 해도 한 번만 옮긴다', () => {
   const s = loadServer({ props: { 'page:abc2345': old(), 'page:2222222': old({ pdfPassword: '' }) } });
   s.setup(); s.setup();
-  assert.equal(s.books.size, 1);
+  assert.equal(s.books.size, 2); // 주소 목록과 메일 설정
   assert.equal(s.rows().length, 3);
   assert.deepEqual(s.rows()[1], ['abc2345', '옛아파트', 'seoul-19', 'old@example.com', '0123', '2026-12-27']);
   assert.equal(s.get('2222222').apt, '옛아파트');
@@ -132,4 +132,79 @@ test('처음 두 요청이 겹쳐도 시트는 하나만 쓴다', () => {
   } });
   assert.ok(s.post(page).ok);
   assert.equal(s.books.size, 1);
+});
+
+// ===== SMTP =====
+function smtpServer({ mode = '자동', quota = 0, answer = { body: { result: 'sent' } }, cells = {} } = {}) {
+  const calls = [];
+  const s = loadServer({ quota, fetch: (url, options) => {
+    calls.push({ url, head: JSON.parse(options.payload.split('\n')[0]), mime: options.payload.slice(options.payload.indexOf('\n') + 1) });
+    if (answer instanceof Error) throw answer;
+    return answer;
+  } });
+  s.setup();
+  const values = { '보내는 방법': mode, 아이디: 'sender@example.com', 비밀번호: 'abcd efgh ijkl mnop', '중계 서버 주소': 'relay.example.workers.dev', ...cells };
+  for (const row of s.settings().rows) if (row[0].value in values) row[1].value = values[row[0].value];
+  return { ...s, calls };
+}
+const submit = (s, code) => s.post({ action: 'submit', code, filename, pdf });
+
+test('SMTP 칸이 비어 있으면 지금처럼 Gmail로만 보낸다', () => {
+  for (const cells of [{ 아이디: '' }, { 비밀번호: '' }, { '중계 서버 주소': '' }, { 포트: '25' }, { '중계 서버 주소': 'http://a.example.com' }]) {
+    const s = smtpServer({ quota: 1, mode: 'SMTP만', cells });
+    assert.ok(s.post(page).ok);
+    assert.match(s.post(page).error, /메일 수를 넘었/);
+    assert.equal(s.calls.length, 0);
+    assert.equal(s.rows().length, 2);
+  }
+});
+
+test('자동은 Gmail 한도를 다 쓴 뒤에만 SMTP로 보낸다', () => {
+  const s = smtpServer({ quota: 1 });
+  const { code } = s.post(page);
+  assert.deepEqual([s.mails.length, s.calls.length], [1, 0]);
+  assert.ok(submit(s, code).ok);
+  assert.deepEqual([s.mails.length, s.calls.length], [1, 1]);
+  const { url, head, mime } = s.calls[0];
+  assert.equal(url, 'https://relay.example.workers.dev');
+  assert.match(head.key, /^[0-9a-f]{64}$/);
+  assert.deepEqual({ ...head, key: '' }, { key: '', host: 'smtp.gmail.com', port: 465, user: 'sender@example.com', pass: 'abcdefghijklmnop', from: 'sender@example.com', to: 'office@example.com' });
+  assert.match(mime, /^[\x20-\x7e\r\n]+$/);
+  assert.ok(!/(^|[^\r])\n/.test(mime) && !/^\./m.test(mime));
+  assert.ok(mime.split('\r\n').every((l) => l.length < 500));
+});
+
+test('Gmail만·SMTP만을 따른다', () => {
+  const smtp = smtpServer({ mode: 'SMTP만', quota: 5 });
+  assert.ok(smtp.post(page).ok);
+  assert.deepEqual([smtp.mails.length, smtp.calls.length], [0, 1]);
+  const gmail = smtpServer({ mode: 'Gmail만', quota: 0 });
+  assert.equal(gmail.post(page).ok, false);
+  assert.equal(gmail.calls.length, 0);
+});
+
+test('SMTP가 거절하면 실패로, 답이 없으면 확인 필요로 알리고 다른 길로 다시 보내지 않는다', () => {
+  const refused = smtpServer({ mode: 'SMTP만', quota: 5, answer: { body: { result: 'failed', step: 'auth', code: 535 } } });
+  assert.equal(refused.post(page).ok, false);
+  assert.equal(refused.rows().length, 1); // 메일이 안 간 주소는 지운다
+  assert.equal(refused.mails.length, 0);
+  assert.throws(() => refused.testSmtp(), /앱 비밀번호.*535/);
+  for (const answer of [new Error('시간 초과'), { status: 502, body: '<html>' }, { body: { result: 'unknown', step: 'accept' } }]) {
+    const s = smtpServer({ mode: 'SMTP만', quota: 5, answer });
+    const { ok, code } = s.post(page);
+    assert.ok(ok && s.rows().length === 2); // 메일이 갔을 수 있으니 주소를 남긴다
+    const out = submit(s, code);
+    assert.deepEqual([out.ok, out.unsure, s.mails.length], [false, true, 0]);
+  }
+  const wrong = smtpServer({ mode: 'SMTP만', answer: { status: 404, body: '<html>' } });
+  assert.equal(wrong.post(page).ok, false);
+  assert.throws(() => wrong.testSmtp(), /중계 서버 주소/);
+});
+
+test('이미 보낸 PDF를 다시 받으면 또 보내지 않는다', () => {
+  const s = loadServer();
+  const { code } = s.post(page);
+  assert.ok(submit(s, code).ok);
+  assert.ok(submit(s, code).ok);
+  assert.equal(s.mails.length, 2); // 확인 메일 하나, 제출 메일 하나
 });

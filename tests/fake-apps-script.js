@@ -1,6 +1,6 @@
 // apps-script/Code.gs 를 Node 에서 실행하기 위한 가짜 Google 서비스
 import { readFileSync } from 'node:fs';
-import { randomUUID } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import vm from 'node:vm';
 
 // 시트는 실제처럼, '일반 텍스트'(@)가 아닌 칸에 적은 숫자 모양 값의 앞자리 0을 없애고 = 로 시작하는 값은 수식으로 본다.
@@ -18,6 +18,7 @@ function fakeSheets() {
       rows, name: 'Sheet1',
       setName(n) { sheet.name = n; return sheet; },
       setFrozenRows() {},
+      setColumnWidth: () => sheet,
       getParent: () => ({ getUrl: () => 'https://docs.google.com/spreadsheets/d/fake' }),
       getMaxRows: () => rows.length,
       getLastRow: () => rows.findLastIndex((r) => r.some((c) => c.value !== '')) + 1,
@@ -29,6 +30,7 @@ function fakeSheets() {
         const range = {
           setNumberFormat(f) { cells.flat().forEach((c) => { c.format = f; }); return range; },
           setFontWeight: () => range,
+          setDataValidation: () => range,
           setValues(vs) { cells.forEach((r, i) => r.forEach((c, j) => { c.value = convert(vs[i][j], c.format); })); return range; },
           getDisplayValues: () => cells.map((r) => r.map((c) => c.value)),
           createTextFinder: (text) => ({ matchEntireCell: () => ({ findNext: () => {
@@ -44,9 +46,10 @@ function fakeSheets() {
   return {
     books,
     flush() {},
+    newDataValidation: () => ({ requireValueInList: () => ({ build: () => ({}) }) }),
     create(name, rowCount, cols) {
       const sheet = newSheet(rowCount, cols), id = `book${books.size + 1}`;
-      const book = { name, sheet, getId: () => id, getSheets: () => [sheet], getSheetByName: (n) => (n === sheet.name ? sheet : null) };
+      const book = { name, sheet, getId: () => id, getUrl: () => `https://docs.google.com/spreadsheets/d/${id}`, getSheets: () => [sheet], getSheetByName: (n) => (n === sheet.name ? sheet : null) };
       books.set(id, book);
       return book;
     },
@@ -54,10 +57,11 @@ function fakeSheets() {
   };
 }
 
-export function loadServer({ quota = 100, sendEmail, props = {}, onLock = () => {} } = {}) {
+export function loadServer({ quota = 100, sendEmail, props = {}, onLock = () => {}, fetch = () => { throw new Error('연결 안 됨'); } } = {}) {
   const store = new Map(Object.entries(props));
   const sheets = fakeSheets();
   const mails = [];
+  const cache = new Map();
   const ctx = vm.createContext({
     console: { ...console, log() {}, error() {} },
     ContentService: { MimeType: { JSON: 'json' }, createTextOutput: (t) => ({ setMimeType: () => t }) },
@@ -68,10 +72,18 @@ export function loadServer({ quota = 100, sendEmail, props = {}, onLock = () => 
     LockService: { getScriptLock: () => ({ waitLock() { onLock(store, sheets); }, releaseLock() {} }) },
     ScriptApp: { AuthMode: { FULL: 'full' }, requireAllScopes() {} },
     SpreadsheetApp: sheets,
+    CacheService: { getScriptCache: () => ({ get: (k) => cache.get(k) ?? null, put: (k, v) => cache.set(k, v) }) },
+    UrlFetchApp: { fetch: (url, options) => {
+      const { status = 200, body } = fetch(url, options);
+      return { getResponseCode: () => status, getContentText: () => (typeof body === 'string' ? body : JSON.stringify(body)) };
+    } },
     MailApp: { getRemainingDailyQuota: () => quota - mails.length, sendEmail: sendEmail || ((m) => mails.push(m)) },
     Utilities: {
       getUuid: randomUUID, formatDate: (d, zone, f) => (f === 'yyyy-MM-dd' ? d.toISOString().slice(0, 10) : d.toISOString().slice(0, 10).replace(/-/g, '')),
       base64Decode: (s) => [...Buffer.from(s, 'base64')], newBlob: (bytes, type, name) => ({ bytes, type, name }),
+      base64Encode: (v) => Buffer.from(v).toString('base64'),
+      computeDigest: (algorithm, text) => [...createHash('sha256').update(text).digest()].map((b) => (b > 127 ? b - 256 : b)),
+      DigestAlgorithm: { SHA_256: 'sha256' }, Charset: { UTF_8: 'utf8' },
     },
   });
   vm.runInContext(readFileSync(new URL('../apps-script/Code.gs', import.meta.url), 'utf8'), ctx);
@@ -80,6 +92,8 @@ export function loadServer({ quota = 100, sendEmail, props = {}, onLock = () => 
     rows: () => [...sheets.books.values()][0].sheet.rows.map((r) => r.map((c) => c.value)).filter((r) => r.some(Boolean)),
     sheet: () => [...sheets.books.values()][0].sheet,
     setup: () => ctx.setup(),
+    testSmtp: () => ctx.testSmtp(),
+    settings: () => [...sheets.books.values()].find((b) => b.name === 'Apt Works 메일 설정').sheet,
     get: (code) => JSON.parse(ctx.doGet({ parameter: { code } })),
     post: (body) => JSON.parse(ctx.doPost({ postData: { contents: typeof body === 'string' ? body : JSON.stringify(body) } })),
   };

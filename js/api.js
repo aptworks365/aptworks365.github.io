@@ -4,7 +4,7 @@ export const hasApi = () => Boolean(API_URL);
 
 async function read(res) {
   const out = await res.json();
-  if (!out.ok) throw Object.assign(new Error(out.error || '요청을 처리하지 못했습니다.'), { fromServer: true });
+  if (!out.ok) throw Object.assign(new Error(out.error || '요청을 처리하지 못했습니다.'), { fromServer: true, unsure: Boolean(out.unsure) });
   return out;
 }
 

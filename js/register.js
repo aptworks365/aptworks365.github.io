@@ -308,7 +308,7 @@ $('upload').addEventListener('click', async () => {
   } catch (err) {
     console.error(err);
     st.className = 'fail';
-    st.textContent = err.fromServer ? `제출하지 못했습니다. ${err.message}` : '제출하지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.';
+    st.textContent = err.unsure ? err.message : err.fromServer ? `제출하지 못했습니다. ${err.message}` : '제출하지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.';
     ub.disabled = false; ub.textContent = '다시 제출하기'; $('edit').hidden = false;
   }
 });
