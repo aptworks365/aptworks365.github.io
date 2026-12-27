@@ -1,7 +1,7 @@
 /**
  * Apt Works 서버 (Google Apps Script 웹 앱)
  *
- * - GET  ?c=코드          작성 페이지 정보(아파트명·서식·PDF 비밀번호)
+ * - GET  ?code=코드       작성 페이지 정보(아파트명·서식·PDF 비밀번호)
  * - POST action=create    작성 페이지를 저장하고 간략 주소 코드를 발급, 관리소에 확인 메일 발송
  * - POST action=submit    입주민이 만든 PDF를 해당 관리소 이메일로 발송 (서버에 남기지 않음)
  *
@@ -23,7 +23,8 @@ const NAME_PATTERN = /^\d{6}_(\d{1,5}동)_(\d{1,5}호)_[^\\/:*?"<>|_\s]{1,20}_\d
 
 function doGet(e) {
   return respond_(function () {
-    const page = findPage_(e && e.parameter && e.parameter.c);
+    // 매개변수 이름 c 는 Apps Script 가 내부에서 쓰는 이름이라 400 오류가 난다.
+    const page = findPage_(e && e.parameter && e.parameter.code);
     return { apt: page.apt, format: page.format, pdfPassword: page.pdfPassword };
   });
 }

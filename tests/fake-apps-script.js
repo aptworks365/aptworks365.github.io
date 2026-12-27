@@ -22,7 +22,7 @@ export function loadServer({ quota = 100, sendEmail } = {}) {
   vm.runInContext(readFileSync(new URL('../apps-script/Code.gs', import.meta.url), 'utf8'), ctx);
   return {
     store, mails,
-    get: (c) => JSON.parse(ctx.doGet({ parameter: { c } })),
+    get: (code) => JSON.parse(ctx.doGet({ parameter: { code } })),
     post: (body) => JSON.parse(ctx.doPost({ postData: { contents: typeof body === 'string' ? body : JSON.stringify(body) } })),
   };
 }

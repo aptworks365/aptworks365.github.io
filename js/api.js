@@ -10,7 +10,7 @@ async function read(res) {
 
 // 작성 페이지에 필요한 정보(아파트명, 서식, PDF 비밀번호). 수신 이메일은 서버가 내려주지 않는다.
 export async function loadPage(code) {
-  return read(await fetch(`${API_URL}?c=${encodeURIComponent(code)}`));
+  return read(await fetch(`${API_URL}?code=${encodeURIComponent(code)}`));
 }
 
 // Apps Script 는 사전 요청(preflight)을 받지 못하므로 text/plain 으로 보낸다.
